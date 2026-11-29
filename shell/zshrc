@@ -11,6 +11,16 @@ setopt HIST_IGNORE_ALL_DUPS HIST_IGNORE_SPACE SHARE_HISTORY INC_APPEND_HISTORY
 setopt AUTO_CD INTERACTIVE_COMMENTS PROMPT_SUBST
 bindkey -e
 
+# xterm-256color's terminfo ships kLFT/kRIT (Shift+arrow) but not kLFT5/kRIT5
+# (Ctrl+arrow) or the Alt variants, so zsh leaves those sequences unbound and ZLE
+# prints them literally (^[[1;5D). Bind them directly.
+bindkey '^[[1;5C' forward-word
+bindkey '^[[1;5D' backward-word
+bindkey '^[[1;3C' forward-word
+bindkey '^[[1;3D' backward-word
+bindkey '^[[H'    beginning-of-line
+bindkey '^[[F'    end-of-line
+
 # --- completion ---
 autoload -Uz compinit && compinit -d "${XDG_CACHE_HOME:-$HOME/.cache}/zcompdump"
 zstyle ':completion:*' menu select
